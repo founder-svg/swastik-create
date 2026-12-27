@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2358" height="1224" viewBox="0 0 262 136">
+  <rect x="0" y="0" width="262" height="136" rx="2" fill="#0f172a" fill-opacity="0.16" stroke="#f8fafc" stroke-opacity="0.5" stroke-width="0.6"/>
+  <polygon points="22.55,73.56 137.44,74.42 149.82,137.15 22.55,137.15" fill="#0f172a" fill-opacity="0.32" stroke="#e2e8f0" stroke-opacity="0.3" stroke-width="0.4" stroke-dasharray="3 2"/>
+  <polygon points="2.59,5.07 14.48,3.4 17.95,28.24 22.63,61.56 64,61.91 84,62.05 104,62.19 124,62.33 137.53,62.42 142.18,61.58 142.18,61.58 162.95,59.32 183.73,57.06 204.51,54.8 235.23,51.5 248.04,62.15 238.08,63.23 214.45,65.8 190.79,68.37 167.13,70.94 143.47,73.51 137.44,74.42 10.66,75.22" fill="#334155" fill-opacity="0.92" stroke="#94a3b8" stroke-opacity="0.55" stroke-width="0.35"/>
+  <polyline points="16.63,5.4 16.63,67.56 137.53,68.42 241.23,57.5" fill="none" stroke="#cbd5e1" stroke-opacity="0.5" stroke-width="0.3" stroke-dasharray="2.4 2.4"/>
+  <text x="80.08" y="67.99" fill="#e2e8f0" fill-opacity="0.92" font-family="sans-serif" font-size="2.7" font-weight="700" letter-spacing="0.35" text-anchor="middle" dominant-baseline="middle">12.00 MT INTERNAL ROAD</text>
+  <text x="188.7" y="62.54" fill="#e2e8f0" fill-opacity="0.92" font-family="sans-serif" font-size="2.7" font-weight="700" letter-spacing="0.35" text-anchor="middle" dominant-baseline="middle" transform="rotate(-6.2 188.7 62.54)">12.00 MT INTERNAL ROAD</text>
+  <polygon points="123.98,9.14 137.01,9.83 142.18,61.58 137.53,62.42 124,62.33" fill="#15803d" fill-opacity="0.78" stroke="#86efac" stroke-width="0.5"/>
+  <text x="132.94" y="41.06" fill="#ffffff" font-family="sans-serif" font-size="3" font-weight="700" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 132.94 41.06)">COMMON PLOT</text>
+  <polygon points="220.27,2.25 230.22,1.34 235.23,51.5 225.29,52.61" fill="#15803d" fill-opacity="0.65" stroke="#86efac" stroke-width="0.45"/>
+  <polygon points="238.08,63.23 248.04,62.15 258.49,131.46 248.45,131.95" fill="#15803d" fill-opacity="0.65" stroke="#86efac" stroke-width="0.45"/>
+  <polygon points="14.48,3.4 64,6 64,28.59 17.95,28.24" fill="#f59e0b" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.92" stroke-width="0.55"/>
+  <polygon points="17.95,28.24 64,28.59 64,61.91 22.63,61.56" fill="#22c55e" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.92" stroke-width="0.55"/>
+  <polygon points="64,6 83.99,7.05 84,62.05 64,61.91" fill="#22c55e" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.92" stroke-width="0.55"/>
+  <polygon points="83.99,7.05 103.99,8.1 104,62.19 84,62.05" fill="#3b82f6" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.92" stroke-width="0.55"/>
+  <polygon points="103.99,8.1 123.98,9.14 124,62.33 104,62.19" fill="#22c55e" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.92" stroke-width="0.55"/>
+  <polygon points="137.01,9.83 157.82,7.93 162.95,59.32 142.18,61.58" fill="#ef4444" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.92" stroke-width="0.55"/>
+  <polygon points="157.82,7.93 178.64,6.04 183.73,57.06 162.95,59.32" fill="#f59e0b" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.92" stroke-width="0.55"/>
+  <polygon points="178.64,6.04 199.45,4.14 204.51,54.8 183.73,57.06" fill="#22c55e" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.92" stroke-width="0.55"/>
+  <polygon points="199.45,4.14 220.27,2.25 225.29,52.61 204.51,54.8" fill="#ef4444" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.92" stroke-width="0.55"/>
+  <polygon points="143.47,73.51 167.13,70.94 173.61,135.87 149.82,137.15" fill="#22c55e" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.92" stroke-width="0.55"/>
+  <polygon points="167.13,70.94 190.79,68.37 197.4,134.57 173.61,135.87" fill="#f59e0b" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.92" stroke-width="0.55"/>
+  <polygon points="190.79,68.37 214.45,65.8 221.19,133.28 197.4,134.57" fill="#22c55e" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.92" stroke-width="0.55"/>
+  <polygon points="214.45,65.8 238.08,63.23 248.45,131.95 221.19,133.28" fill="#22c55e" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.92" stroke-width="0.55"/>
+</svg>
