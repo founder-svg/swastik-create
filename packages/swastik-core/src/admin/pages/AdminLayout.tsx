@@ -151,6 +151,9 @@ export default function AdminLayout() {
             <Link className="a-link-btn" to="/viewer/riva-residency" onClick={() => setMenuOpen(false)}>
               Open 3D map <ExternalLink size={13} />
             </Link>
+            <Link className="a-link-btn" to="/admin/regal-map" onClick={() => setMenuOpen(false)}>
+              Regal Farms Map <ExternalLink size={13} />
+            </Link>
           </div>
         </div>
 
