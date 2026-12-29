@@ -47,6 +47,10 @@ const groups = [
       { to: '/admin/media', label: 'Photos & Video', icon: Images, end: false },
     ],
   },
+  {
+    label: 'Regal Farms',
+    items: [{ to: '/admin/regal-map', label: 'Regal Farms Map', icon: Map, end: false }],
+  },
 ];
 
 export default function AdminLayout() {

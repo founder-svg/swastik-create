@@ -429,6 +429,12 @@ export default function ProjectViewerPage() {
             </div>
           )}
         </Suspense>
+      ) : project.slug === 'regal-commercial-plot' ? (
+        <iframe
+          src="/regal-map/"
+          title="Regal Farms 3D Plot Map"
+          style={{ width: '100%', height: '100%', minHeight: '70vh', border: 0, display: 'block' }}
+        />
       ) : (
         <AestheticMapCanvas
           projectName={projectName}
