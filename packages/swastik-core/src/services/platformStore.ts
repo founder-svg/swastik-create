@@ -8,6 +8,12 @@ export type UserRole = 'super_admin' | 'admin' | 'customer' | 'technician';
 
 export type WorkspaceStatus = 'Active' | 'Pending Payment' | 'Suspended';
 
+export interface BusinessGalleryItem {
+  id: string;
+  title: string;
+  url: string;
+}
+
 export interface CompanyWorkspace {
   id: string;
   companyName: string;
@@ -18,7 +24,12 @@ export interface CompanyWorkspace {
   address: string;
   logoUrl?: string;
   whatsappNumber: string;
+  whatsappMessage?: string;
   instagramUrl: string;
+  locationUrl?: string;
+  brochureUrl?: string;
+  brochureName?: string;
+  gallery?: BusinessGalleryItem[];
   status: WorkspaceStatus;
   paymentRef: string;
   amountPaid: number;
@@ -125,11 +136,13 @@ const SEED_STATE: PlatformState = {
       companyName: 'Anjani Developers (Riva Residency)',
       companySlug: 'riva-residency',
       contactName: 'Jitu Mistry',
-      phone: '+91 98254 39499',
+      phone: '+91 97270 26747',
       email: 'anjani@rivaresidency.in',
-      address: 'Survey No. 299, B/h BPC Petrol Pump, Shinay–Mathak Road, Gandhidham',
+      address: 'Survey No. 299, B/h BPC Petrol Pump, Shinay–Mathak Road, Gandhidham, Kutch 370205',
       whatsappNumber: '919727026747',
+      whatsappMessage: 'Hi Anjani Developers, I am interested in Riva Residency (2 & 3 BHK Bungalows). Please share plot availability and pricing.',
       instagramUrl: 'https://instagram.com/rivaresidency',
+      locationUrl: 'https://maps.app.goo.gl/pBXSX8J9eqwxhzySA?g_st=awb',
       status: 'Active',
       paymentRef: 'TXN-SWK-98412',
       amountPaid: 15000,
@@ -149,9 +162,10 @@ const SEED_STATE: PlatformState = {
       contactName: 'Amit Patel',
       phone: '+91 99040 44410',
       email: 'amit@regalinfra.in',
-      address: 'Plot 248 OP-2, Gandhidham, Kachchh, Gujarat',
+      address: 'Plot 248 OP-2, Bhadreshwar–Mathak Road, Anjar Taluka, Kachchh, Gujarat 370110',
       whatsappNumber: '919904044410',
       instagramUrl: 'https://instagram.com/regalcommercial',
+      locationUrl: 'https://maps.app.goo.gl/2xTj7F6cb8roBjBp7?g_st=awb',
       status: 'Active',
       paymentRef: 'TXN-SWK-97301',
       amountPaid: 10000,
@@ -270,7 +284,7 @@ const SEED_STATE: PlatformState = {
       severity: 'Warning',
       message: 'Corner pin BR drifted 18m east of Gandhidham sector boundary during manual drag.',
       stackOrMeta: 'GeoCalibration.validateQuad -> aspect ratio delta 1.14x',
-      gpsJson: JSON.stringify({ center: [70.1418956, 23.0670268], corners: 4 }),
+      gpsJson: JSON.stringify({ center: [70.006299, 22.991583], corners: 4 }),
       reportedAt: hoursAgo(9),
     },
     {
@@ -341,6 +355,22 @@ export const subscribePlatformState = (cb: () => void): (() => void) => {
   };
 };
 
+export const normalizeInstagramUrl = (value: string): string => {
+  const trimmed = value.trim();
+  if (!trimmed) return '';
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  const handle = trimmed.replace(/^@+/, '').replace(/^instagram\.com\//i, '').replace(/^\/+/, '');
+  return handle ? `https://instagram.com/${handle}` : '';
+};
+
+export const formatInstagramHandle = (value: string): string => {
+  const trimmed = value.trim();
+  if (!trimmed) return '';
+  const match = trimmed.match(/instagram\.com\/([^/?#]+)/i);
+  const raw = match ? match[1] : trimmed.replace(/^@+/, '');
+  return raw ? `@${raw}` : '';
+};
+
 export const slugifyCompany = (name: string): string =>
   name
     .toLowerCase()
@@ -360,6 +390,11 @@ export const upsertCompanyWorkspace = (company: CompanyWorkspace): PlatformState
   writeState(next);
   void pushTenantToSupabase(company);
   return next;
+};
+
+export const getBusinessProfileBySlug = (slug?: string): CompanyWorkspace | undefined => {
+  if (!slug) return undefined;
+  return readState().companies.find((c) => c.companySlug === slug);
 };
 
 export async function pushTenantToSupabase(company: CompanyWorkspace): Promise<void> {

@@ -1,15 +1,10 @@
 import { FormEvent, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, KeyRound, Mail, Phone, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, KeyRound, ShieldCheck, UserPlus, X } from 'lucide-react';
 import { clientProjects } from '../../lib/clientProjects';
 import { getPlatformState } from '../../services/platformStore';
-import {
-  isCustomerAuthenticated,
-  loginWithEmailPassword,
-  requestMobileOtpOrMagicLink,
-  submitPortalAccessRequest,
-  verifyMobileOtp,
-} from '../../services/customerPortalApi';
+import { homeRouteForRole, useAuth } from '../../context/AuthContext';
+import { isCustomerAuthenticated, submitPortalAccessRequest } from '../../services/customerPortalApi';
 import './portal.css';
 
 export default function PortalLoginPage() {
@@ -21,13 +16,9 @@ export default function PortalLoginPage() {
   const scopedCompany = scopedSlug ? getPlatformState().companies.find((c) => c.companySlug === scopedSlug) : undefined;
   const redirectTo = state?.from || (scopedSlug ? `/portal/${scopedSlug}` : '/portal');
 
-  const [authTab, setAuthTab] = useState<'password' | 'otp'>('password');
-  const [email, setEmail] = useState('nilesh@kumarestates.in');
-  const [password, setPassword] = useState('swastik@123');
-  const [identifier, setIdentifier] = useState('+91 95370 62209');
-  const [otpChannel, setOtpChannel] = useState<'otp' | 'magic-link'>('otp');
-  const [otpSentHint, setOtpSentHint] = useState<string | null>(null);
-  const [otpCode, setOtpCode] = useState('');
+  const { user, effectiveRole, login, logout } = useAuth();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -43,36 +34,23 @@ export default function PortalLoginPage() {
   if (isCustomerAuthenticated()) {
     return <Navigate to={redirectTo} replace />;
   }
+  if (user && effectiveRole && effectiveRole !== 'customer') {
+    return <Navigate to={homeRouteForRole(effectiveRole)} replace />;
+  }
 
   const handlePasswordSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
     setBusy(true);
-    const res = await loginWithEmailPassword(email, password);
+    const res = await login(email, password);
     setBusy(false);
     if (!res.ok) {
       setError(res.error);
       return;
     }
-    navigate(redirectTo, { replace: true });
-  };
-
-  const handleRequestOtp = async () => {
-    setError(null);
-    setBusy(true);
-    const res = await requestMobileOtpOrMagicLink(identifier, otpChannel);
-    setBusy(false);
-    setOtpSentHint(res.demoHint);
-  };
-
-  const handleVerifyOtp = async (e: FormEvent) => {
-    e.preventDefault();
-    setError(null);
-    setBusy(true);
-    const res = await verifyMobileOtp(identifier, otpCode, otpChannel);
-    setBusy(false);
-    if (!res.ok) {
-      setError(res.error);
+    if (res.user.role !== 'customer') {
+      logout();
+      setError('This is the Buyer Portal. Staff accounts must sign in from the main Sign In page.');
       return;
     }
     navigate(redirectTo, { replace: true });
@@ -95,7 +73,7 @@ export default function PortalLoginPage() {
       <div className="portal-login-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
           <div className="portal-brand" style={{ padding: 0 }}>
-            <img src={`${import.meta.env.BASE_URL}swastik-logo.png`} alt="Swastik Enterprises" />
+            <img src={`${import.meta.env.BASE_URL}swastik-logo.png?v=20261231`} alt="Swastik Enterprises" />
             <div>
               <strong>SWASTIK ENTERPRISES</strong>
               <span>Buyer Portal · swastiklands.online</span>
@@ -108,137 +86,84 @@ export default function PortalLoginPage() {
 
         <span className="portal-kicker"><ShieldCheck size={13} /> {scopedCompany ? scopedCompany.companyName : 'Customer Estate Access'}</span>
         <h1 style={{ margin: '6px 0 4px', fontSize: 24, color: '#fff' }}>
-          {scopedCompany ? `Sign in — ${scopedCompany.companyName}` : 'Sign in to your plot portal'}
+          {scopedCompany ? `Sign in - ${scopedCompany.companyName}` : 'Sign in to your plot portal'}
         </h1>
         <p style={{ margin: 0, fontSize: 13, color: '#94a3b8' }}>
-          Track your Riva Farms & Riva Residency plots, payment ledger, KYC vault, and site visits.
+          Track your Riva Farms &amp; Riva Residency plots, payment ledger, KYC vault, and site visits.
         </p>
 
-        <div className="portal-tabs" role="tablist">
-          <button
-            type="button"
-            className={`portal-tab ${authTab === 'password' ? 'is-active' : ''}`}
-            onClick={() => { setAuthTab('password'); setError(null); }}
-          >
-            Email & Password
-          </button>
-          <button
-            type="button"
-            className={`portal-tab ${authTab === 'otp' ? 'is-active' : ''}`}
-            onClick={() => { setAuthTab('otp'); setError(null); }}
-          >
-            Mobile OTP / Magic Link
-          </button>
-        </div>
-
         {error && (
-          <div style={{ marginBottom: 12, padding: '10px 12px', borderRadius: 10, background: 'rgba(239,68,68,0.16)', border: '1px solid rgba(248,113,113,0.4)', color: '#fecaca', fontSize: 12.5 }}>
+          <div
+            role="alert"
+            style={{
+              marginTop: 14,
+              padding: '10px 12px',
+              borderRadius: 10,
+              background: 'rgba(239,68,68,0.16)',
+              border: '1px solid rgba(248,113,113,0.4)',
+              color: '#fecaca',
+              fontSize: 12.5,
+              lineHeight: 1.5,
+            }}
+          >
             {error}
           </div>
         )}
 
-        {authTab === 'password' ? (
-          <form className="portal-form" onSubmit={handlePasswordSubmit}>
-            <div className="portal-field">
-              <label htmlFor="portal-email">Registered Email</label>
-              <input
-                id="portal-email"
-                type="email"
-                className="portal-input"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-            <div className="portal-field">
-              <label htmlFor="portal-password">Password</label>
-              <input
-                id="portal-password"
-                type="password"
-                className="portal-input"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
-            <button type="submit" className="portal-btn is-gold" disabled={busy}>
-              <KeyRound size={15} /> {busy ? 'Signing in…' : 'Sign in to Buyer Portal'}
-            </button>
-            <p style={{ margin: 0, fontSize: 11.5, color: '#94a3b8' }}>
-              Demo buyer: <code>nilesh@kumarestates.in</code> / <code>swastik@123</code>
-            </p>
-          </form>
-        ) : (
-          <form className="portal-form" onSubmit={handleVerifyOtp}>
-            <div className="portal-field">
-              <label htmlFor="portal-identifier">Mobile Number or Email</label>
-              <input
-                id="portal-identifier"
-                type="text"
-                className="portal-input"
-                value={identifier}
-                onChange={(e) => setIdentifier(e.target.value)}
-                placeholder="+91 95370 62209 or email"
-                required
-              />
-            </div>
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button
-                type="button"
-                className={`portal-btn ${otpChannel === 'otp' ? '' : 'is-outline'}`}
-                style={{ flex: 1, padding: '8px 10px', fontSize: 12 }}
-                onClick={() => setOtpChannel('otp')}
-              >
-                <Phone size={13} /> Mobile OTP
-              </button>
-              <button
-                type="button"
-                className={`portal-btn ${otpChannel === 'magic-link' ? '' : 'is-outline'}`}
-                style={{ flex: 1, padding: '8px 10px', fontSize: 12 }}
-                onClick={() => setOtpChannel('magic-link')}
-              >
-                <Mail size={13} /> Magic Link
-              </button>
-            </div>
-            {!otpSentHint ? (
-              <button type="button" className="portal-btn is-gold" onClick={handleRequestOtp} disabled={busy}>
-                <Sparkles size={14} /> {otpChannel === 'otp' ? 'Send 6-Digit OTP' : 'Send Magic Login Link'}
-              </button>
-            ) : (
-              <>
-                <div style={{ padding: '9px 12px', borderRadius: 10, background: 'rgba(16,185,129,0.14)', border: '1px solid rgba(52,211,153,0.35)', color: '#a7f3d0', fontSize: 12 }}>
-                  {otpSentHint}
-                </div>
-                {otpChannel === 'otp' && (
-                  <div className="portal-field">
-                    <label htmlFor="portal-otp">Enter 6-Digit OTP</label>
-                    <input
-                      id="portal-otp"
-                      type="text"
-                      className="portal-input"
-                      value={otpCode}
-                      onChange={(e) => setOtpCode(e.target.value)}
-                      placeholder="482910"
-                      required
-                    />
-                  </div>
-                )}
-                <button type="submit" className="portal-btn is-gold" disabled={busy}>
-                  {busy ? 'Verifying…' : 'Verify & Open Portal'}
-                </button>
-              </>
-            )}
-          </form>
-        )}
+        <form className="portal-form" style={{ marginTop: 16 }} onSubmit={handlePasswordSubmit}>
+          <div className="portal-field">
+            <label htmlFor="portal-email">Registered Email</label>
+            <input
+              id="portal-email"
+              type="email"
+              className="portal-input"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@company.in"
+              autoComplete="email"
+              required
+            />
+          </div>
+          <div className="portal-field">
+            <label htmlFor="portal-password">Password</label>
+            <input
+              id="portal-password"
+              type="password"
+              className="portal-input"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter your password"
+              autoComplete="current-password"
+              required
+            />
+          </div>
+          <button type="submit" className="portal-btn is-gold" disabled={busy} style={{ minHeight: 46 }}>
+            <KeyRound size={15} /> {busy ? 'Signing in…' : 'Sign in to Buyer Portal'}
+          </button>
+        </form>
 
-        <div style={{ marginTop: 18, paddingTop: 14, borderTop: '1px solid rgba(148,163,184,0.16)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12.5 }}>
-          <span style={{ color: '#94a3b8' }}>Account not activated yet?</span>
+        <div
+          style={{
+            marginTop: 18,
+            paddingTop: 14,
+            borderTop: '1px solid rgba(148,163,184,0.16)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: 10,
+            fontSize: 12.5,
+          }}
+        >
+          <Link to="/signup" style={{ color: '#fbbf24', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <UserPlus size={13} /> New account? Sign up
+          </Link>
           <button
             type="button"
             onClick={() => { setShowAccessModal(true); setReqSuccess(null); }}
             style={{ background: 'none', border: 0, color: '#fbbf24', fontWeight: 700, cursor: 'pointer' }}
           >
-            Request Portal Access →
+            Request Portal Access
           </button>
         </div>
       </div>

@@ -4,6 +4,8 @@ import { homeRouteForRole, useAuth } from '../context/AuthContext';
 import { isAuthed } from './store';
 import AdminLayout from './pages/AdminLayout';
 import LoginPage from './pages/LoginPage';
+import SignupPage from '../pages/auth/SignupPage';
+import VerifyOtpPage from '../pages/auth/VerifyOtpPage';
 import DashboardPage from './pages/DashboardPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
@@ -12,6 +14,9 @@ import LeadsPage from './pages/LeadsPage';
 import WhatsAppPage from './pages/WhatsAppPage';
 import MapStudioPage from './pages/MapStudioPage';
 import AdminCoPilotMapPage from './pages/AdminCoPilotMapPage';
+import OtpCenterPage from './pages/OtpCenterPage';
+import ProfileModulePage from './pages/ProfileModulePage';
+import AutoSetupLinksPage from './pages/AutoSetupLinksPage';
 import RegalMapEmbedPage from './pages/RegalMapEmbedPage';
 import MediaStudioPage from './pages/MediaStudioPage';
 import SettingsPage from './pages/SettingsPage';
@@ -46,6 +51,10 @@ export default function AdminApp() {
       <Routes>
         <Route path="login" element={<LoginPage />} />
         <Route path="admin/login" element={<LoginPage />} />
+        <Route path="signup" element={<SignupPage />} />
+        <Route path="admin/signup" element={<SignupPage />} />
+        <Route path="verify-otp" element={<VerifyOtpPage />} />
+        <Route path="admin/verify-otp" element={<VerifyOtpPage />} />
         <Route
           path="/*"
           element={
@@ -55,11 +64,14 @@ export default function AdminApp() {
           }
         >
           <Route index element={<DashboardPage />} />
+          <Route path="profile" element={<ProfileModulePage />} />
+          <Route path="auto-setup" element={<AutoSetupLinksPage />} />
           <Route path="projects" element={<ProjectsPage />} />
           <Route path="projects/:slug" element={<ProjectDetailPage />} />
           <Route path="inventory" element={<CustomerPanelPage />} />
           <Route path="leads" element={<LeadsPage />} />
           <Route path="whatsapp" element={<WhatsAppPage />} />
+          <Route path="otp-center" element={<OtpCenterPage />} />
           <Route path="layouts" element={<MapStudioPage />} />
           <Route path="map-studio/:projectId" element={<AdminCoPilotMapPage />} />
           <Route path="regal-map" element={<RegalMapEmbedPage />} />

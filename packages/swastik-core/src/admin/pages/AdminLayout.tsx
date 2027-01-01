@@ -12,8 +12,11 @@ import {
   Menu,
   MessageCircle,
   Settings,
+  ShieldCheck,
+  UserCircle2,
   Users,
   X,
+  Zap,
 } from 'lucide-react';
 import { getUser, logout } from '../store';
 import { AdminToaster } from '../ui';
@@ -23,7 +26,11 @@ import PortalPartnerFooter from '../../components/shared/PortalPartnerFooter';
 const groups = [
   {
     label: 'Overview',
-    items: [{ to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true }],
+    items: [
+      { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
+      { to: '/admin/profile', label: 'Profile', icon: UserCircle2, end: false },
+      { to: '/admin/auto-setup', label: 'Auto-Setup Links', icon: Zap, end: false },
+    ],
   },
   {
     label: 'Customer',
@@ -34,6 +41,7 @@ const groups = [
     items: [
       { to: '/admin/leads', label: 'Leads & Enquiries', icon: Users, end: false },
       { to: '/admin/whatsapp', label: 'WhatsApp Dispatches', icon: MessageCircle, end: false },
+      { to: '/admin/otp-center', label: 'Signup OTP Center', icon: ShieldCheck, end: false },
     ],
   },
   {
@@ -67,7 +75,7 @@ export default function AdminLayout() {
     <div className="admin-root">
       <div className="a-mobile-bar">
         <div className="a-mobile-brand">
-          <span className="a-brand-mark"><img src={`${import.meta.env.BASE_URL}swastik-logo.png`} alt="Swastik" /></span>
+          <span className="a-brand-mark"><img src={`${import.meta.env.BASE_URL}swastik-logo.png?v=20261231`} alt="Swastik" /></span>
           <div>
             <strong>SWASTIK</strong>
             <span>Estate workspace</span>
@@ -97,7 +105,7 @@ export default function AdminLayout() {
       <aside id="admin-navigation" className={`a-sidebar${menuOpen ? ' is-open' : ''}`}>
         <div className="a-brand">
           <div className="a-brand-mark">
-            <img src={`${import.meta.env.BASE_URL}swastik-logo.png`} alt="Swastik" />
+            <img src={`${import.meta.env.BASE_URL}swastik-logo.png?v=20261231`} alt="Swastik" />
           </div>
           <div className="a-brand-name">
             <strong>SWASTIK</strong>
